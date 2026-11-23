@@ -77,4 +77,14 @@ class ProductoController extends Controller{
         return redirect()->route('productos.listado')
             ->with('success', 'Producto actualizado correctamente');
     }
+
+    public function getProductos(){ // Read en JSON
+        $productos = Producto::obtenerTodos();
+
+        // Respuesta en formato JSON.
+        return response()->json([
+            'success' => true,
+            'data' => $productos
+        ], 200);
+    }
 }

@@ -1,21 +1,9 @@
 [
     {
-        "id": 2,
-        "nombre": "Mouse Logitech",
-        "precio": 15000,
-        "stock": 25
-    },
-    {
         "id": 3,
         "nombre": "Teclado Redragon",
-        "precio": "55000",
+        "precio": "54000",
         "stock": "8"
-    },
-    {
-        "id": 4,
-        "nombre": "Pantalla HP",
-        "precio": 350000,
-        "stock": 100
     },
     {
         "id": 7,
