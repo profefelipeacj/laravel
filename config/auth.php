@@ -42,6 +42,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // API REST: sin sesión, el usuario se obtiene del JWT Bearer en cada petición.
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
     ],
 
     /*
@@ -63,14 +69,15 @@ return [
 
     'providers' => [
         'users' => [
+            'driver' => 'json',
+            'ruta' => database_path('usuarios.json'),
+        ],
+
+        // Proveedor Eloquent original, por si luego quieres volver a la tabla users.
+        'eloquent_users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
     ],
 
     /*

@@ -21,6 +21,9 @@
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="JWT_SECRET" value="test_secret_12345678901234567890123456789012"/>
+        <env name="JWT_TTL" value="60"/>
+        <env name="JWT_ISSUER" value="http://localhost"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>

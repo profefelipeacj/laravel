@@ -1,5 +1,7 @@
 <?php
+
 use App\Http\Controllers\InicioController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProductoController;
 use Illuminate\Support\Facades\Route;
 
@@ -7,31 +9,46 @@ Route::get('/', function () {
     return 'Hola mundo';
 });
 
-Route::get('/productos', function () {
-    return 'Productos 1,2,3';
-});
-
 Route::get('/holaMundoCC', [InicioController::class, 'index']);
 
-Route::get('/productos_json', [ProductoController::class, 'index'])
-->name('productos.listado');
+// Login con usuarios en JSON + captcha de suma.
+Route::get('/login', [LoginController::class, 'mostrarFormulario'])
+    ->name('login');
 
-// Mostrar formulario
-Route::get('/productos/create', [ProductoController::class, 'formulario_crear'])
-    ->name('productos.formulario_crear');
+Route::post('/login', [LoginController::class, 'autenticar'])
+    ->middleware('throttle:10,1') // máximo 10 intentos por minuto por IP
+    ->name('login.intentar');
 
-// Guardar producto
-Route::post('/productos', [ProductoController::class, 'crear_registro'])
-    ->name('productos.crear_registro');
+Route::post('/logout', [LoginController::class, 'cerrarSesion'])
+    ->middleware('auth')
+    ->name('logout');
 
-// Eliminar producto
-Route::delete('/productos/{id}', [ProductoController::class, 'eliminar_registro'])
-    ->name('productos.eliminar_registro');
+Route::get('/panel', [LoginController::class, 'panel'])
+    ->middleware('auth')
+    ->name('panel');
 
-// Mostrar formulario de edición
-Route::get('/productos/{id}/edit', [ProductoController::class, 'formulario_editar'])
-    ->name('productos.formulario_editar');
+// Todo el CRUD de productos queda protegido por la sesión.
+Route::middleware('auth')->group(function () {
+    Route::get('/productos_json', [ProductoController::class, 'index'])
+        ->name('productos.listado');
 
-// Actualizar producto
-Route::put('/productos/{id}', [ProductoController::class, 'actualizar_registro'])
-    ->name('productos.actualizar_registro');
+    // Mostrar formulario
+    Route::get('/productos/create', [ProductoController::class, 'formulario_crear'])
+        ->name('productos.formulario_crear');
+
+    // Guardar producto
+    Route::post('/productos', [ProductoController::class, 'crear_registro'])
+        ->name('productos.crear_registro');
+
+    // Eliminar producto
+    Route::delete('/productos/{id}', [ProductoController::class, 'eliminar_registro'])
+        ->name('productos.eliminar_registro');
+
+    // Mostrar formulario de edición
+    Route::get('/productos/{id}/edit', [ProductoController::class, 'formulario_editar'])
+        ->name('productos.formulario_editar');
+
+    // Actualizar producto
+    Route::put('/productos/{id}', [ProductoController::class, 'actualizar_registro'])
+        ->name('productos.actualizar_registro');
+});

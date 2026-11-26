@@ -1,0 +1,16 @@
+[
+    {
+        "usuario": "admin",
+        "password": "$2y$12$sobRgJnCBpSAX/CYYEF3Y.Px.40NiF2fUIXkaYP2I2DG6HZAdtWJS",
+        "nombre": "Administrador",
+        "roles": ["admin"],
+        "remember_token": null
+    },
+    {
+        "usuario": "demo",
+        "password": "$2y$12$Ag15b.c4v8OyuU0OawQO/utqjYmfueI9CPdUY.Kl/KrEgUosWF5D2",
+        "nombre": "Usuario Demo",
+        "roles": ["usuario"],
+        "remember_token": null
+    }
+]
