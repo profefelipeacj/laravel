@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\ProductoController;
 use Illuminate\Support\Facades\Route;
 
@@ -52,3 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/productos/{id}', [ProductoController::class, 'actualizar_registro'])
         ->name('productos.actualizar_registro');
 });
+
+// CRUD de Persona: Eloquent + MariaDB, independiente de los JSON existentes.
+Route::resource('personas', PersonaController::class)->middleware('auth');
+

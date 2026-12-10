@@ -18,6 +18,7 @@
     </p>
 
     <p><a href="{{ route('productos.listado') }}">Ir al listado de productos</a></p>
+    <p><a href="{{ route('personas.index') }}">Administrar personas (MariaDB)</a></p>
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf
