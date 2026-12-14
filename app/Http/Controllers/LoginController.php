@@ -54,8 +54,10 @@ class LoginController extends Controller
                 ->withErrors(['credenciales' => 'Usuario o contraseña incorrectos.']);
         }
 
-        // Auth::attempt ya rota el ID de sesión; esto además rota el token CSRF.
-        $request->session()->regenerate();
+        // Auth::attempt() ya regeneró el ID de sesión al autenticar.
+        // Solo renovamos el token CSRF (regenerate() haría una segunda
+        // regeneración de ID y puede perder la sesión autenticada).
+        $request->session()->regenerateToken();
 
         return redirect()->intended(route('panel'))
             ->with('success', '¡Bienvenido, '.Auth::user()->nombre.'!');

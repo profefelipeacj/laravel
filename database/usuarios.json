@@ -12,5 +12,12 @@
         "nombre": "Usuario Demo",
         "roles": ["usuario"],
         "remember_token": null
+    },
+    {
+        "usuario": "test",
+        "password": "$2y$12$8mui55CWN6BJ.Wt9drYlk.pC94V0893Si/wNjg/oLTqya7ACQworu",
+        "nombre": "Usuario Prueba",
+        "roles": ["usuario"],
+        "remember_token": null
     }
 ]
